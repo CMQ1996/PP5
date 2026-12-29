@@ -66,6 +66,39 @@ def page_price_predictor_body():
         "YearRemodAdd": "Year Remodelled"
     }
 
+
+    category_labels = {
+        "GarageFinish": {
+            "Fin": "Finished",
+            "RFn": "Rough Finished",
+            "Unf": "Unfinished",
+            "None": "No Garage"
+        },
+        "BsmtFinType1": {
+            "GLQ": "Good Living Quarters",
+            "ALQ": "Average Living Quarters",
+            "BLQ": "Below Average Living Quarters",
+            "Rec": "Recreation Room",
+            "LwQ": "Low Quality Living Quarters",
+            "Unf": "Unfinished",
+            "None": "No Basement"
+        },
+        "BsmtExposure": {
+            "Gd": "Good Exposure",
+            "Av": "Average Exposure",
+            "Mn": "Minimum Exposure",
+            "No": "No Exposure",
+            "None": "No Basement"
+        },
+        "KitchenQual": {
+            "Ex": "Excellent",
+            "Gd": "Good",
+            "TA": "Typical / Average",
+            "Fa": "Fair",
+            "Po": "Poor"
+        }
+    }
+
     user_inputs = {}
 
     with st.form("house_price_prediction_form"):
@@ -94,12 +127,17 @@ def page_price_predictor_body():
                     options = sorted(df[feature].unique().tolist())
                     default = df[feature].mode().iloc[0]
 
+                    
                     user_inputs[feature] = st.selectbox(
                         label,
                         options=options,
                         index=options.index(default),
+                        format_func=lambda x: category_labels.get(
+                            feature, {}
+                        ).get(x, x),
                         key=feature
                     )
+
 
         submitted = st.form_submit_button("Predict Sale Price")
 
