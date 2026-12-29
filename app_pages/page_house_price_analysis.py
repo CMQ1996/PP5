@@ -78,25 +78,30 @@ def page_house_price_analysis_body():
         "associated with house sale prices."
     )
 
+    
     # Interactive feature analysis
     st.subheader("Property Feature Analysis")
 
+    feature_labels = {
+        "OverallQual": "Overall Property Quality",
+        "GrLivArea": "Above-Ground Living Area",
+        "GarageArea": "Garage Area",
+        "TotalBsmtSF": "Total Basement Area",
+        "1stFlrSF": "First Floor Area",
+        "YearBuilt": "Year Built",
+        "YearRemodAdd": "Year Remodeled",
+        "KitchenQual": "Kitchen Quality",
+        "GarageFinish": "Garage Finish",
+        "BsmtExposure": "Basement Exposure",
+        "BsmtFinType1": "Basement Finish Type"
+    }
+
     feature = st.selectbox(
         "Select a property feature",
-        [
-            "OverallQual",
-            "GrLivArea",
-            "GarageArea",
-            "TotalBsmtSF",
-            "1stFlrSF",
-            "YearBuilt",
-            "YearRemodAdd",
-            "KitchenQual",
-            "GarageFinish",
-            "BsmtExposure",
-            "BsmtFinType1"
-        ]
+        options=list(feature_labels.keys()),
+        format_func=lambda x: feature_labels[x]
     )
+
 
     fig, ax = plt.subplots(figsize=(10, 5))
 
@@ -125,8 +130,11 @@ def page_house_price_analysis_body():
             ax=ax
         )
 
+    
+    ax.set_xlabel(feature_labels[feature])
     ax.set_ylabel("Sale Price ($)")
-    ax.set_title(f"{feature} vs Sale Price")
+    ax.set_title(f"{feature_labels[feature]} vs Sale Price")
+
 
     plt.tight_layout()
 
