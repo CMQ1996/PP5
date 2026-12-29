@@ -12,6 +12,8 @@ from app_pages.page_inherited_predictions import (
 
 from app_pages.page_price_predictor import page_price_predictor_body
 
+from app_pages.page_hypotheses import page_hypotheses_body
+
 # Configure the Streamlit application
 st.set_page_config(
     page_title="Heritage Housing",
@@ -46,6 +48,7 @@ page = st.sidebar.radio(
     ]
 )
 
+
 if page == "Project Summary":
     page_summary_body()
 
@@ -57,6 +60,9 @@ elif page == "Inherited Property Predictions":
 
 elif page == "Interactive House Price Predictor":
     page_price_predictor_body()
+
+elif page == "Project Hypotheses and Validation":
+    page_hypotheses_body()
 
 else:
     st.header(page)
