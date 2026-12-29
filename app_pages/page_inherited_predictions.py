@@ -20,13 +20,7 @@ def load_prediction_results():
 
 def page_inherited_predictions_body():
 
-    st.header("Inherited Property Predictions")
-
-    st.info(
-        "Business Requirement 2: Predict the individual "
-        "and combined sale prices of the four inherited "
-        "properties."
-    )
+    st.header("Inherited Portfolio")
 
     predictions, summary = load_prediction_results()
 

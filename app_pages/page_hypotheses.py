@@ -15,17 +15,11 @@ def load_hypothesis_data():
 
 def page_hypotheses_body():
 
-    st.header("Project Hypotheses and Validation")
+    st.header("Property Price Drivers")
 
     st.write(
         "This page presents the project hypotheses "
         "and the findings from the exploratory data analysis."
-    )
-
-    st.info(
-        "This analysis addresses Business Requirement 1 "
-        "by investigating the relationship between property "
-        "characteristics and sale prices."
     )
 
     df = load_hypothesis_data()

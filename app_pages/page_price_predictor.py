@@ -28,18 +28,12 @@ def load_model_features():
 
 def page_price_predictor_body():
 
-    st.header("Interactive House Price Predictor")
+    st.header("Property Valuation")
 
     st.write(
         "Enter the characteristics of a property to "
         "estimate its sale price using the trained "
         "machine learning model."
-    )
-
-    st.info(
-        "This page addresses Business Requirement 2 "
-        "by allowing users to predict the sale price "
-        "of individual properties."
     )
 
     pipeline = load_prediction_model()

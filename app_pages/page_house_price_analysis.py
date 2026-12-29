@@ -14,12 +14,7 @@ def load_housing_data():
 
 def page_house_price_analysis_body():
 
-    st.header("House Price Analysis")
-
-    st.info(
-        "Business Requirement 1: Understand how property "
-        "characteristics are associated with house sale prices."
-    )
+    st.header("Market Insights")
 
     df = load_housing_data()
 
