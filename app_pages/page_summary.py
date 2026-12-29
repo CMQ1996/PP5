@@ -169,7 +169,4 @@ def page_summary_body():
         "market valuations."
     )
 
-    st.markdown(
-        "[Project documentation]"
-        "(https://github.com/CMQ1996/PP5)"
-    )
+    
