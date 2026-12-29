@@ -156,6 +156,157 @@ def page_ml_performance_body():
 
     st.divider()
 
+    # Machine learning pipeline
+    st.subheader("Machine Learning Pipeline")
+
+    st.write(
+        "The trained pipeline automatically prepares property "
+        "information and generates estimated sale prices using "
+        "the same preprocessing and prediction process."
+    )
+
+    with st.expander("View Machine Learning Pipeline"):
+
+        st.graphviz_chart(
+            """
+            digraph {
+                rankdir=TB;
+
+                node [
+                    shape=box,
+                    style="rounded,filled",
+                    fillcolor="#E8F4F2",
+                    color="#168078",
+                    fontcolor="#183B38",
+                    fontname="Arial",
+                    margin="0.2,0.15"
+                ];
+
+                edge [
+                    color="#168078"
+                ];
+
+                input [
+                    label="Property Data\\n21 Original Features"
+                ];
+
+                numerical [
+                    label="Numerical Features\\n17 Features"
+                ];
+
+                categorical [
+                    label="Categorical Features\\n4 Features"
+                ];
+
+                median [
+                    label="Median Imputation"
+                ];
+
+                mode [
+                    label="Most Frequent Imputation"
+                ];
+
+                encoding [
+                    label="One-Hot Encoding"
+                ];
+
+                processed [
+                    label="Preprocessed Data\\n37 Transformed Features"
+                ];
+
+                model [
+                    label="Gradient Boosting Regressor"
+                ];
+
+                output [
+                    label="Predicted Sale Price ($)",
+                    fillcolor="#168078",
+                    fontcolor="white"
+                ];
+
+                input -> numerical;
+                input -> categorical;
+
+                numerical -> median;
+                categorical -> mode;
+
+                mode -> encoding;
+
+                median -> processed;
+                encoding -> processed;
+
+                processed -> model;
+                model -> output;
+
+                {rank=same; numerical; categorical;}
+            }
+            """,
+            use_container_width=True
+        )
+
+        st.markdown("#### Pipeline Stages")
+
+        pipeline_stages = pd.DataFrame({
+            "Stage": [
+                "Numerical preprocessing",
+                "Categorical preprocessing",
+                "Categorical encoding",
+                "Feature transformation",
+                "Price prediction"
+            ],
+            "Method": [
+                "Median imputation",
+                "Most frequent imputation",
+                "One-hot encoding",
+                "ColumnTransformer",
+                "GradientBoostingRegressor"
+            ],
+            "Purpose": [
+                "Handle missing numerical values",
+                "Handle missing categorical values",
+                "Convert categories into numerical features",
+                "Combine prepared numerical and categorical features",
+                "Estimate the property sale price"
+            ]
+        })
+
+        st.dataframe(
+            pipeline_stages,
+            hide_index=True,
+            use_container_width=True
+        )
+
+        st.markdown("#### Saved Pipeline Components")
+
+        saved_pipeline_steps = pd.DataFrame([
+            {
+                "Step": name,
+                "Component": type(component).__name__
+            }
+            for name, component in pipeline.steps
+        ])
+
+        st.dataframe(
+            saved_pipeline_steps,
+            hide_index=True,
+            use_container_width=True
+        )
+
+        st.write(
+            "Preprocessing is fitted using training data "
+            "rather than the held-out test data to prevent "
+            "data leakage. The saved pipeline applies the "
+            "same fitted transformations to new properties "
+            "before generating predictions."
+        )
+
+        st.caption(
+            "The displayed components are extracted directly "
+            "from the saved machine learning pipeline."
+        )
+
+    st.divider()
+
     # Hyperparameters
     st.subheader("Optimised Hyperparameters")
 
@@ -267,7 +418,7 @@ def page_ml_performance_body():
 
     st.markdown(
         """
-        - The final model exceeds the required working
+        - The final model exceeds the required
           performance target on both datasets.
         - The model explains approximately 89.7% of the
           variation in sale prices on the held-out test dataset.

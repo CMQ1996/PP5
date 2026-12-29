@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -15,14 +16,19 @@ def load_prediction_results():
         "outputs/predictions/prediction_summary.csv"
     )
 
-    return predictions, summary
+    properties = pd.read_csv(
+        "inputs/datasets/processed/X_inherited.csv",
+        keep_default_na=False
+    )
+
+    return predictions, summary, properties
 
 
 def page_inherited_predictions_body():
 
     st.header("Inherited Portfolio")
 
-    predictions, summary = load_prediction_results()
+    predictions, summary, properties = load_prediction_results()
 
     # Prediction summary
     st.subheader("Inherited Property Valuation Summary")
@@ -55,6 +61,152 @@ def page_inherited_predictions_body():
         hide_index=True,
         use_container_width=True
     )
+
+    # Inherited property characteristics
+    with st.expander("Compare Property Characteristics"):
+
+        st.write(
+            "Compare the individual characteristics of "
+            "your four inherited properties alongside "
+            "their estimated sale prices."
+        )
+
+        feature_labels = {
+            "1stFlrSF": "First Floor Area (sq ft)",
+            "2ndFlrSF": "Second Floor Area (sq ft)",
+            "BedroomAbvGr": "Bedrooms Above Ground",
+            "BsmtExposure": "Basement Exposure",
+            "BsmtFinSF1": "Finished Basement Area Type 1 (sq ft)",
+            "BsmtFinType1": "Basement Finish Type",
+            "BsmtUnfSF": "Unfinished Basement Area (sq ft)",
+            "GarageArea": "Garage Area (sq ft)",
+            "GarageFinish": "Garage Finish",
+            "GarageYrBlt": "Garage Construction Year",
+            "GrLivArea": "Above-Ground Living Area (sq ft)",
+            "KitchenQual": "Kitchen Quality",
+            "LotArea": "Lot Area (sq ft)",
+            "LotFrontage": "Lot Frontage (ft)",
+            "MasVnrArea": "Masonry Veneer Area (sq ft)",
+            "OpenPorchSF": "Open Porch Area (sq ft)",
+            "OverallCond": "Overall Condition (1-10)",
+            "OverallQual": "Overall Quality (1-10)",
+            "TotalBsmtSF": "Total Basement Area (sq ft)",
+            "YearBuilt": "Construction Year",
+            "YearRemodAdd": "Remodel Year"
+        }
+
+        category_labels = {
+            "GarageFinish": {
+                "Fin": "Finished",
+                "RFn": "Rough Finished",
+                "Unf": "Unfinished",
+                "None": "No Garage"
+            },
+            "BsmtFinType1": {
+                "GLQ": "Good Living Quarters",
+                "ALQ": "Average Living Quarters",
+                "BLQ": "Below Average Living Quarters",
+                "Rec": "Recreation Room",
+                "LwQ": "Low Quality Living Quarters",
+                "Unf": "Unfinished",
+                "None": "No Basement"
+            },
+            "BsmtExposure": {
+                "Gd": "Good Exposure",
+                "Av": "Average Exposure",
+                "Mn": "Minimum Exposure",
+                "No": "No Exposure",
+                "None": "No Basement"
+            },
+            "KitchenQual": {
+                "Ex": "Excellent",
+                "Gd": "Good",
+                "TA": "Typical / Average",
+                "Fa": "Fair",
+                "Po": "Poor"
+            }
+        }
+
+        property_details = properties.copy()
+
+        # Convert categorical codes to readable descriptions
+        for feature, labels in category_labels.items():
+
+            if feature in property_details.columns:
+
+                property_details[feature] = (
+                    property_details[feature].replace(labels)
+                )
+
+        # Format numerical property characteristics
+        numerical_columns = property_details.select_dtypes(
+            include="number"
+        ).columns
+
+        for feature in numerical_columns:
+
+            property_details[feature] = (
+                property_details[feature].map(
+                    lambda value: f"{value:,.0f}"
+                )
+            )
+
+        # Remove commas from construction years
+        year_columns = [
+            "YearBuilt",
+            "YearRemodAdd",
+            "GarageYrBlt"
+        ]
+
+        for feature in year_columns:
+
+            property_details[feature] = (
+                property_details[feature]
+                .astype(str)
+                .str.replace(",", "", regex=False)
+            )
+
+        property_details["GarageYrBlt"] = (
+            property_details["GarageYrBlt"]
+            .replace("0", "No Garage")
+        )
+
+        # Use client-friendly feature names
+        property_details = property_details.rename(
+            columns=feature_labels
+        )
+
+        # Add estimated sale prices
+        property_details.insert(
+            0,
+            "Estimated Sale Price",
+            predictions["Predicted Sale Price"].map(
+                lambda value: f"${value:,.2f}"
+            ).to_numpy()
+        )
+
+        # Label properties and transpose for comparison
+        property_details.index = predictions["Property"].tolist()
+
+        comparison_table = property_details.T
+
+        comparison_table.index.name = "Property Characteristic"
+
+        comparison_table = comparison_table.reset_index()
+
+        st.dataframe(
+            comparison_table,
+            hide_index=True,
+            use_container_width=True,
+            height=810
+        )
+
+        st.caption(
+            "Property characteristics are taken from the "
+            "prepared inherited housing dataset. Estimated "
+            "sale prices are generated by the trained "
+            "valuation model."
+        )
 
     # Prediction visualisation
     st.subheader("Predicted Sale Price Comparison")

@@ -112,6 +112,62 @@ def page_summary_body():
 
     st.divider()
 
+    # Project dataset summary and client requirements
+    st.subheader("About This Analysis")
+
+    st.write(
+        "This property valuation service uses historical "
+        "residential housing data from Ames, Iowa, to "
+        "identify property price drivers and estimate "
+        "potential sale prices."
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric("Historical Property Records", "1,460")
+
+    with col2:
+        st.metric("Model Input Features", "21")
+
+    with col3:
+        st.metric("Inherited Properties", count)
+
+    with st.expander("Data and Client Objectives"):
+
+        st.markdown("""
+        **Dataset**
+
+        The analysis uses publicly available housing data
+        containing residential property characteristics
+        and historical sale prices in Ames, Iowa, USA.
+
+        Property characteristics include overall quality,
+        living area, garage size, basement features and
+        construction year.
+
+        **Client Objectives**
+
+        - Understand which property characteristics are
+          most strongly associated with house sale prices.
+        - Estimate individual and combined sale prices
+          for the four inherited properties.
+        - Estimate the sale price of other residential
+          properties in Ames, Iowa.
+
+        **Prediction Performance**
+
+        The agreed performance target is an R² score
+        of at least 0.75 on both the training and test
+        datasets.
+
+        **Data Source**
+
+        [Housing Prices Dataset — Kaggle](https://www.kaggle.com/codeinstitute/housing-prices-data)
+        """)
+
+    st.divider()
+
     # Application features
     st.subheader("Explore Your Property Insights")
 
@@ -157,6 +213,16 @@ def page_summary_body():
                 "of our predictive model."
             )
 
+    with st.container(border=True):
+
+        st.markdown("### 🔍 Property Price Drivers")
+
+        st.write(
+            "Understand how property quality, living "
+            "space and construction year are associated "
+            "with residential sale prices."
+        )
+
     st.caption(
         "Select a page from the sidebar to explore further."
     )
@@ -169,4 +235,3 @@ def page_summary_body():
         "market valuations."
     )
 
-    
