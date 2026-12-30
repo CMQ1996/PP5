@@ -325,6 +325,20 @@ These findings describe associations rather than causal relationships. Formal st
 
 ### Business Requirement 1
 
+### User Stories
+
+| ID | Business Requirement | User Story | Actions Required |
+|---|---|---|---|
+| US01 | BR1 | As a property owner, I want to understand historical sale prices so that I can understand the local housing market. | Analyse sale price distributions using histograms and density curves. |
+| US02 | BR1 | As a property owner, I want to identify which property characteristics influence sale prices so that I can make informed pricing decisions. | Perform correlation analysis and create scatter plots and box plots for relevant features. |
+| US03 | BR1 | As a property owner, I want to understand the evidence behind the analytical findings so that I can make informed decisions. | Investigate project hypotheses and present findings through the dashboard. |
+| US04 | BR2 | As a property owner, I want reliable property valuations so that I can make informed selling decisions. | Prepare data, compare regression models, optimise the selected model and evaluate performance against the agreed R² target. |
+| US05 | BR2 | As a property owner, I want individual and combined valuations for my four inherited properties so that I can understand the estimated value of my portfolio. | Generate individual predictions, calculate the combined value and display the results. |
+| US06 | BR2 | As a property owner, I want to enter the characteristics of other properties so that I can obtain additional sale price estimates. | Implement an interactive prediction form with input validation and the saved machine learning pipeline. |
+
+### Rationale to Map the Business Requirements to the Data Visualisations and ML Tasks
+
+
 The client requires an understanding of the property characteristics associated with residential sale prices.
 
 | Analytical Task | Visualisation / Method | Business Rationale |
@@ -815,7 +829,11 @@ The test MAE indicates that predictions differ from actual sale prices by approx
 
 ### Actual vs Predicted Sale Prices
 
-An actual versus predicted scatter plot was used to evaluate the relationship between observed and predicted sale prices.
+Actual versus predicted scatter plots were generated for both the training and test datasets in Notebook 05 to evaluate the relationship between observed and predicted sale prices.
+
+The training plot demonstrates how closely the model fits the training data, while the test plot evaluates predictive performance on previously unseen data.
+
+The screenshot below displays the test dataset evaluation.
 
 A diagonal reference line represents perfect predictions.
 
@@ -1470,6 +1488,12 @@ The deployment configuration includes:
 | setup.sh | Streamlit deployment configuration |
 | .slugignore | Excludes unnecessary files from deployment |
 | app.py | Main Streamlit application entry point |
+| app_pages/ | Individual Streamlit dashboard page modules |
+| src/prediction.py | Auxiliary functions for loading the trained model, loading prediction data and generating sale price predictions |
+
+The project uses `.python-version` to specify Python 3.12 instead of the legacy `runtime.txt` configuration file.
+
+The dashboard pages are organised within `app_pages/`, while auxiliary prediction functions are maintained separately within `src/` to improve code organisation and maintainability.
 
 ### Deployment Steps
 
