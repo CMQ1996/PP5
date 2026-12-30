@@ -1,29 +1,13 @@
 
 import streamlit as st
 import pandas as pd
-import joblib
 
-
-@st.cache_resource
-def load_prediction_model():
-    return joblib.load(
-        "outputs/ml_pipeline/house_price_pipeline.pkl"
-    )
-
-
-@st.cache_data
-def load_predictor_data():
-    return pd.read_csv(
-        "inputs/datasets/cleaned/house_prices_eda.csv",
-        keep_default_na=False
-    )
-
-
-@st.cache_data
-def load_model_features():
-    return pd.read_csv(
-        "outputs/ml_pipeline/model_features.csv"
-    )["Feature"].tolist()
+from src.prediction import (
+    load_prediction_model,
+    load_predictor_data,
+    load_model_features,
+    predict_sale_price
+)
 
 
 def page_price_predictor_body():
@@ -65,7 +49,6 @@ def page_price_predictor_body():
         "YearBuilt": "Year Built",
         "YearRemodAdd": "Year Remodelled"
     }
-
 
     category_labels = {
         "GarageFinish": {
@@ -127,7 +110,6 @@ def page_price_predictor_body():
                     options = sorted(df[feature].unique().tolist())
                     default = df[feature].mode().iloc[0]
 
-                    
                     user_inputs[feature] = st.selectbox(
                         label,
                         options=options,
@@ -137,7 +119,6 @@ def page_price_predictor_body():
                         ).get(x, x),
                         key=feature
                     )
-
 
         submitted = st.form_submit_button("Predict Sale Price")
 
@@ -192,8 +173,8 @@ def page_price_predictor_body():
             columns=features
         )
 
-        # Generate the predicted sale price
-        prediction = pipeline.predict(input_df)[0]
+        # Generate the predicted sale price using the src module
+        prediction = predict_sale_price(pipeline, input_df)
 
         st.success("Property prediction completed successfully.")
 
