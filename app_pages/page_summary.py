@@ -20,6 +20,42 @@ def load_portfolio_data():
 
 def page_summary_body():
 
+    # Responsive layout
+    st.markdown("""
+        <style>
+        [data-testid="stMetricValue"] {
+            font-size: clamp(1.3rem, 2.2vw, 2.25rem);
+        }
+
+        [data-testid="stMetricValue"] > div {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            overflow-wrap: anywhere;
+        }
+
+        [data-testid="stMetricLabel"] p {
+            white-space: normal !important;
+        }
+
+        @media screen and (max-width: 900px) {
+            [data-testid="stHorizontalBlock"] {
+                flex-wrap: wrap !important;
+            }
+
+            [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+
+            [data-testid="stMetricValue"] {
+                font-size: 1.8rem !important;
+            }
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
     predictions, summary = load_portfolio_data()
 
     total = summary["Combined Predicted Sale Price"].iloc[0]
@@ -234,4 +270,3 @@ def page_summary_body():
         "historical housing data and are not guaranteed "
         "market valuations."
     )
-
