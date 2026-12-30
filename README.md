@@ -108,6 +108,9 @@ The inherited property dataset contains four property records and 23 variables. 
 
 ### Data Dictionary
 
+<details>
+<summary>View Full Data Dictionary</summary>
+
 | Variable | Description | Units / Values |
 |---|---|---|
 | 1stFlrSF | First-floor area | Square feet |
@@ -134,6 +137,8 @@ The inherited property dataset contains four property records and 23 variables. 
 | YearBuilt | Original construction year | Year |
 | YearRemodAdd | Remodel or addition year | Year |
 | SalePrice | Residential property sale price | US dollars |
+
+</details>
 
 The historical sale prices range from $34,900 to $755,000, and property construction years range from 1872 to 2010.
 
@@ -196,7 +201,7 @@ The project was organised into five main epics, following the recommended predic
 | Data Visualisation, Cleaning and Preparation | Handle missing values, explore relationships and prepare features | Completed |
 | Model Training, Optimisation and Validation | Compare models, optimise hyperparameters and evaluate performance | Completed |
 | Dashboard Planning, Design and Development | Develop interactive client-facing dashboard pages | Completed |
-| Deployment and Release | Deploy to Heroku, test functionality and document the project | In Progress |
+| Deployment and Release | Deploy to Heroku, test functionality and document the project | Completed |
 
 ### Kanban Board
 
@@ -212,7 +217,7 @@ The board uses three status categories:
 - **In Progress:** Tasks currently being completed.
 - **Done:** Completed tasks.
 
-The screenshot below records the project board during the final documentation stage, when eight issues had been completed and the final deployment and release epic remained in progress.
+The screenshot below shows the completed project board, with all nine issues marked as Done, including all five project epics.
 
 **[View the Heritage Housing Project Board](https://github.com/users/CMQ1996/projects/4/views/1)**
 
@@ -303,7 +308,12 @@ The analysis indicates a positive association between construction year and sale
 | Larger above-ground living area | 0.709 | Supported |
 | More recent construction year | 0.523 | Supported |
 
+<details>
+<summary>View Hypothesis Validation Screenshot</summary>
+
 ![Hypothesis Validation](documentation/screenshots/hypothesis-validation.png)
+
+</details>
 
 All three hypotheses are supported by the exploratory findings.
 
@@ -515,7 +525,12 @@ A histogram with a density curve was used to investigate the distribution of his
 
 The distribution demonstrates that property prices are concentrated within lower and middle price ranges, with fewer properties in the highest price ranges.
 
+<details>
+<summary>View Sale Price Distribution</summary>
+
 ![Sale Price Distribution](documentation/screenshots/market-insights.png)
+
+</details>
 
 ### Numerical Correlation Analysis
 
@@ -533,7 +548,12 @@ The strongest positive relationships included:
 
 Overall property quality and above-ground living area demonstrated particularly strong positive relationships with sale price.
 
+<details>
+<summary>View Correlation Analysis</summary>
+
 ![Correlation Analysis](documentation/screenshots/correlation-analysis.png)
+
+</details>
 
 ### Numerical Feature Analysis
 
@@ -558,7 +578,12 @@ The findings were incorporated into the Market Insights dashboard page.
 
 The client can select individual property characteristics and explore their relationship with sale price.
 
+<details>
+<summary>View Interactive Feature Analysis</summary>
+
 ![Interactive Feature Analysis](documentation/screenshots/interactive-feature-analysis.png)
+
+</details>
 
 ---
 
@@ -716,7 +741,12 @@ The pipeline performs the following operations:
 5. Combines the transformed features.
 6. Generates a sale price prediction using the optimised Gradient Boosting Regressor.
 
+<details>
+<summary>View Machine Learning Pipeline Diagram</summary>
+
 ![Machine Learning Pipeline](documentation/screenshots/ml-pipeline.png)
+
+</details>
 
 The complete fitted pipeline was exported using Joblib, allowing the dashboard to generate predictions without retraining the model.
 
@@ -759,7 +789,12 @@ Measures prediction error while assigning greater weight to larger errors.
 | MAE | $10,835.80 | $17,529.52 |
 | RMSE | $14,935.93 | $28,077.01 |
 
+<details>
+<summary>View Model Performance Screenshot</summary>
+
 ![Model Reliability](documentation/screenshots/model-reliability.png)
+
+</details>
 
 ### Business Performance Target
 
@@ -784,7 +819,12 @@ An actual versus predicted scatter plot was used to evaluate the relationship be
 
 A diagonal reference line represents perfect predictions.
 
+<details>
+<summary>View Actual vs Predicted Sale Prices</summary>
+
 ![Actual vs Predicted Sale Prices](documentation/screenshots/actual-vs-predicted.png)
+
+</details>
 
 ### Residual Analysis
 
@@ -792,7 +832,12 @@ Residual analysis was used to investigate the differences between actual and pre
 
 A residual plot provides insight into the distribution of prediction errors and highlights the presence of larger individual errors.
 
+<details>
+<summary>View Residual Analysis</summary>
+
 ![Residual Analysis](documentation/screenshots/residual-analysis.png)
+
+</details>
 
 ### Model Evaluation Conclusion
 
@@ -836,7 +881,12 @@ The inherited property features were validated against the original model input 
 
 The combined value was calculated using the full-precision predictions before rounding to two decimal places. Consequently, the sum of the individually displayed values differs from the displayed combined total by one cent.
 
+<details>
+<summary>View Inherited Property Portfolio</summary>
+
 ![Inherited Property Portfolio](documentation/screenshots/inherited-portfolio.png)
+
+</details>
 
 House 4 has the highest estimated sale price, while House 1 has the lowest estimated sale price.
 
@@ -896,11 +946,16 @@ The page includes:
 - Introductions to the remaining dashboard pages.
 - Property valuation disclaimer.
 
-![Dashboard Overview](documentation/screenshots/overview.png)
-
 Additional information about the dataset and client objectives is available through an expandable section.
 
+<details>
+<summary>View Overview and Client Objectives Screenshots</summary>
+
+![Dashboard Overview](documentation/screenshots/overview.png)
+
 ![Client Objectives](documentation/screenshots/client-objectives.png)
+
+</details>
 
 **Business Requirements Addressed:** BR1 and BR2.
 
@@ -920,7 +975,12 @@ The page includes:
 
 The interactive feature selector allows the client to explore individual property characteristics and their relationship with sale price.
 
+<details>
+<summary>View Market Insights Screenshot</summary>
+
 ![Market Insights](documentation/screenshots/market-insights.png)
+
+</details>
 
 **Business Requirement Addressed:** BR1.
 
@@ -941,7 +1001,14 @@ The page includes:
 
 The property comparison table displays all 21 original model input characteristics alongside the estimated sale price for each inherited property.
 
+<details>
+<summary>View Inherited Portfolio and Property Characteristics</summary>
+
+![Inherited Property Portfolio](documentation/screenshots/inherited-portfolio.png)
+
 ![Property Characteristics Comparison](documentation/screenshots/property-characteristics.png)
+
+</details>
 
 **Business Requirement Addressed:** BR2.
 
@@ -962,11 +1029,16 @@ The page includes:
 - Expandable submitted property details.
 - Valuation disclaimer.
 
-![Property Valuation Form](documentation/screenshots/property-valuation.png)
-
 The form uses the saved machine learning pipeline to generate predictions from the submitted property characteristics.
 
+<details>
+<summary>View Property Valuation Form and Successful Prediction</summary>
+
+![Property Valuation Form](documentation/screenshots/property-valuation.png)
+
 ![Successful Property Prediction](documentation/screenshots/successful-prediction.png)
+
+</details>
 
 The dashboard generates predictions without retraining the model.
 
@@ -986,7 +1058,12 @@ The page includes:
 - Practical interpretation of the results.
 - Expandable hypothesis validation section.
 
+<details>
+<summary>View Property Price Drivers Screenshot</summary>
+
 ![Property Price Drivers](documentation/screenshots/property-price-drivers.png)
+
+</details>
 
 The hypothesis validation section provides additional analytical evidence without interrupting the primary client-facing presentation.
 
@@ -1012,7 +1089,12 @@ The page includes:
 - Residual analysis.
 - Model limitations and conclusions.
 
+<details>
+<summary>View Model Reliability Screenshot</summary>
+
 ![Model Reliability](documentation/screenshots/model-reliability.png)
+
+</details>
 
 Technical pipeline information is presented within an expandable section to maintain a clear dashboard layout.
 
@@ -1045,6 +1127,9 @@ Testing was undertaken throughout the project to verify data quality, model perf
 
 ### Data Validation Testing
 
+<details>
+<summary>View Data Validation Test Results</summary>
+
 | Test | Expected Result | Result |
 |---|---|---|
 | Historical dataset dimensions | 1,460 records and 24 original variables | Pass |
@@ -1058,7 +1143,12 @@ Testing was undertaken throughout the project to verify data quality, model perf
 | Preprocessed feature dimensions | 37 transformed features | Pass |
 | Preprocessed dataset completeness | No remaining missing values | Pass |
 
+</details>
+
 ### Machine Learning Testing
+
+<details>
+<summary>View Machine Learning Test Results</summary>
 
 | Test | Expected Result | Result |
 |---|---|---|
@@ -1074,7 +1164,12 @@ Testing was undertaken throughout the project to verify data quality, model perf
 | Inherited predictions | Four finite, positive predictions generated | Pass |
 | Portfolio summary | Combined and average values calculated correctly | Pass |
 
+</details>
+
 ### Dashboard Functional Testing
+
+<details>
+<summary>View Dashboard Functional Test Results</summary>
 
 | Page / Feature | Expected Behaviour | Result |
 |---|---|---|
@@ -1104,9 +1199,14 @@ Testing was undertaken throughout the project to verify data quality, model perf
 | Model Reliability | Residual plot renders | Pass |
 | Navigation | All six pages are accessible | Pass |
 
+</details>
+
 ### Property Valuation Input Validation
 
 The property valuation form includes validation rules to prevent selected inconsistent property characteristics from being submitted to the model.
+
+<details>
+<summary>View Property Valuation Input Validation Test Results</summary>
 
 | Test Scenario | Expected Result | Result |
 |---|---|---|
@@ -1118,11 +1218,18 @@ The property valuation form includes validation rules to prevent selected incons
 | Numerical value exceeds permitted historical range | Prevent invalid input | Pass |
 | Expand submitted property details | Prediction remains visible | Pass |
 
+</details>
+
 The default property inputs generated an estimated sale price of approximately $151,043.40 during testing.
 
-An example of the validation feedback is shown below.
+An example of the validation feedback is shown in the expandable screenshot below.
+
+<details>
+<summary>View Input Validation Screenshot</summary>
 
 ![Property Valuation Input Validation](documentation/screenshots/input-validation.png)
+
+</details>
 
 Where a property has no garage or basement, the application also adjusts the relevant structural input values to represent the absence of those features.
 
@@ -1146,9 +1253,14 @@ The sidebar behaviour and Overview page metric layout were updated to address th
 
 The final responsive checks confirmed that the Overview page displays complete monetary values across the tested viewports.
 
+<details>
+<summary>View Mobile and Responsive Design Screenshots</summary>
+
 ![Mobile Dashboard View](documentation/screenshots/mobile-view.png)
 
 ![Responsive Dashboard Showcase](documentation/screenshots/responsive-design.png)
+
+</details>
 
 Responsive inspection was performed using browser developer tools and the Am I Responsive website.
 
@@ -1172,6 +1284,9 @@ The saved machine learning pipeline was also loaded successfully within the appl
 
 Following deployment to Heroku, the live application was manually tested.
 
+<details>
+<summary>View Live Deployment Test Results</summary>
+
 | Test | Result |
 |---|---|
 | Heroku deployment completes successfully | Pass |
@@ -1187,6 +1302,8 @@ Following deployment to Heroku, the live application was manually tested.
 | Sidebar reopens correctly | Pass |
 | Application remains usable at a narrower browser width | Pass |
 | No application errors observed during final live checks | Pass |
+
+</details>
 
 All 13 final live deployment checks passed.
 
@@ -1356,6 +1473,9 @@ The deployment configuration includes:
 
 ### Deployment Steps
 
+<details>
+<summary>View Heroku Deployment Instructions</summary>
+
 1. Log in to Heroku.
 2. Create a new Heroku application.
 3. Open the Deploy tab.
@@ -1368,17 +1488,25 @@ The deployment configuration includes:
 10. Open the deployed application.
 11. Verify dashboard navigation, visualisations and property predictions.
 
+</details>
+
 The application uses the exported machine learning pipeline and analytical output files stored within the repository.
 
 The model does not require retraining during deployment or when the client generates a prediction.
 
+<details>
+<summary>View Successful Heroku Deployment Screenshot</summary>
+
 ![Successful Heroku Deployment](documentation/screenshots/heroku-deployment.png)
+
+</details>
 
 ### Forking the Repository
 
 Forking the repository allows users to create their own copy of the project within their GitHub account without modifying the original repository.
 
-To fork the project:
+<details>
+<summary>View Forking Instructions</summary>
 
 1. Log in to GitHub.
 2. Navigate to the [Heritage Housing GitHub repository](https://github.com/CMQ1996/PP5).
@@ -1389,9 +1517,14 @@ To fork the project:
 
 A copy of the repository will be created within your GitHub account, allowing you to explore, modify and develop the project independently.
 
+</details>
+
 ### Cloning the Repository
 
 Cloning allows users to download a local copy of the repository.
+
+<details>
+<summary>View Cloning Instructions</summary>
 
 1. Navigate to the original repository or your forked repository on GitHub.
 2. Click the green **Code** button.
@@ -1399,45 +1532,66 @@ Cloning allows users to download a local copy of the repository.
 4. Open a terminal in your preferred development environment.
 5. Run the following command using the copied repository URL:
 
-    git clone https://github.com/CMQ1996/PP5.git
+```bash
+git clone https://github.com/CMQ1996/PP5.git
+```
 
 If cloning a forked repository, replace the URL with the URL of your own fork.
+
+</details>
 
 ### Local Development
 
 The project can also be run locally or within GitHub Codespaces.
 
+<details>
+<summary>View Local Installation and Setup Instructions</summary>
+
 Navigate to the cloned project directory:
 
-    cd PP5
+```bash
+cd PP5
+```
 
 If the repository was cloned using a different name, navigate to the corresponding directory instead.
 
 Create a Python virtual environment:
 
-    python -m venv .venv
+```bash
+python -m venv .venv
+```
 
 Activate the virtual environment on Linux or macOS:
 
-    source .venv/bin/activate
+```bash
+source .venv/bin/activate
+```
 
 For Windows PowerShell:
 
-    .venv\Scripts\Activate.ps1
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
 Install the required dependencies:
 
-    python -m pip install -r requirements.txt
+```bash
+python -m pip install -r requirements.txt
+```
 
 Launch the Streamlit application:
 
-    python -m streamlit run app.py
+```bash
+python -m streamlit run app.py
+```
 
 The application is available locally at:
 
-    http://localhost:8501
+http://localhost:8501
 
 When using GitHub Codespaces, the forwarded port can be opened through the Ports panel.
+
+</details>
 
 ### Reproducing the Analytical Workflow
 
@@ -1453,6 +1607,9 @@ Kaggle authentication credentials should remain private and must not be committe
 
 ## Main Data Analysis and Machine Learning Libraries
 
+<details>
+<summary>View Libraries and Their Uses</summary>
+
 | Library | Purpose and Example of Use |
 |---|---|
 | Pandas | Loading CSV files, inspecting datasets, handling missing values and preparing dashboard tables |
@@ -1465,7 +1622,12 @@ Kaggle authentication credentials should remain private and must not be committe
 | Streamlit | Developing the interactive dashboard, navigation, input forms, metric cards and expandable sections |
 | PyArrow | Supporting DataFrame rendering and data handling within the dashboard |
 
+</details>
+
 ### Development Tools
+
+<details>
+<summary>View Development Tools</summary>
 
 | Tool | Purpose |
 |---|---|
@@ -1479,6 +1641,8 @@ Kaggle authentication credentials should remain private and must not be committe
 | Heroku | Application deployment |
 | Browser Developer Tools | Functional and responsive layout testing |
 | Am I Responsive | Responsive dashboard showcase |
+
+</details>
 
 ---
 
